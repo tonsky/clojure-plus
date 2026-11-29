@@ -6,7 +6,7 @@
    [clojure.string :as str]
    [clojure+.util :as util])
   (:import
-   [clojure.lang Compiler ExceptionInfo MultiFn]
+   [clojure.lang Compiler ExceptionInfo]
    [java.io Writer]))
 
 (defn- default-config []
@@ -463,13 +463,15 @@
   ([opts]
    (alter-var-root #'config (constantly (merge (default-config) opts)))
    (alter-var-root #'repl/pst (constantly patched-pst))
-   (.addMethod ^MultiFn print-method Throwable patched-print-method)))
+   (defmethod print-method Throwable [t w]
+     (patched-print-method t w))))
 
 (defn uninstall!
   "Restore default Clojure printer for Throwable and clojure.repl/pst"
   []
   (alter-var-root #'repl/pst (constantly clojure-pst))
-  (.addMethod ^MultiFn print-method Throwable clojure-print-method))
+  (defmethod print-method Throwable [t w]
+    (clojure-print-method t w)))
 
 (comment
   (install! {; :color? false
