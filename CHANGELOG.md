@@ -1,3 +1,7 @@
+# 1.8.1 - Nov 30, 2026
+
+- Fixed `clojure+.test/run` with `:randomize? false` on more than one namespace #32
+
 # 1.8.0 - Oct 12, 2026
 
 `clojure+.error`:

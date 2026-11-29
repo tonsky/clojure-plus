@@ -328,8 +328,8 @@
 (defn installed? []
   (= report-summary (.getMethod ^MultiFn test/report :summary)))
 
-(defn- ns-keyfn [ns]
-  (fn [[ns _]] (name (ns-name ns))))
+(defn- ns-keyfn [[ns _]]
+  (name (ns-name ns)))
 
 (defn- var-keyfn [var]
   [(:line (meta var))
